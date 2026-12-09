@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#110c09">
   <title>Pizza &amp; Pasta — Breaking Bread</title>
-  <meta name="description" content="Pizza and pasta at the Italian oven. Explore the café menu.">
+  <meta name="description" content="Explore Breaking Bread’s oven-fired pizza and fresh pasta, from the kitchen to the café menu.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='10' fill='%23170f0b'/%3E%3Ctext x='9' y='33' font-style='italic' font-size='36' font-family='Georgia' fill='%23f1dfc8'%3Eb.%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="../assets/pizza-pasta.css">
   <script>
@@ -42,7 +42,7 @@
         <span>Breaking Bread<span class="brand-dot">.</span></span>
       </a>
       <nav class="mast-links" aria-label="Site links">
-        <a href="#film">The pasta counter</a>
+        <a href="#film">The kitchen</a>
         <a href="#counter">At the oven</a>
         <a href="../dessert-coffee/index.html">Dessert &amp; Coffee <span aria-hidden="true">↗</span></a>
       </nav>
@@ -53,6 +53,7 @@
   <main id="main" tabindex="-1">
     <section class="pizza-hero" id="top" aria-labelledby="hero-title">
       <div class="hero-layout page-width">
+        <p class="hero-lead">Pizza with a blistered crust. Fresh pasta with a little bite. Come hungry.</p>
         <div class="hero-title">
           <h1 id="hero-title"><span>Pizza</span> <em>&amp; Pasta</em><span class="visually-hidden"> at Breaking Bread</span></h1>
         </div>
@@ -62,22 +63,35 @@
           </figure>
         </div>
         <div class="hero-footer">
-          <a class="text-link" href="#film">The pasta counter <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="#film">Explore the kitchen <span aria-hidden="true">↓</span></a>
         </div>
       </div>
     </section>
 
-    <div class="oven-statement page-width" data-reveal>
-      <p class="statement">The floor of the <em>Italian-style oven</em> stores heat. Turning the pizza brings each edge towards the flame and gives the rim its <em>uneven char.</em></p>
+    <div class="oven-statement page-width">
+      <p class="statement">
+        <span>A little <em>char</em> on the crust.</span>
+        <span>A little <em>bite</em> in the pasta.</span>
+        <span>To the table while it’s hot.</span>
+      </p>
     </div>
 
-    <div class="film-runway" id="film">
-      <section class="cafe-film" data-film-layout="story" aria-label="Pizza and pasta film">
+    <section class="film-runway" id="film" aria-labelledby="film-title">
+      <div class="kitchen-intro page-width">
+        <div class="kitchen-intro-copy" data-reveal>
+          <h2 id="film-title">From dough <em>to dinner.</em></h2>
+          <p>One dough stretches under your hands. The other rolls thin enough to cut into ribbons. From there, it’s a hot oven for the pizza and a pot of salted water for the pasta.</p>
+        </div>
+        <figure class="kitchen-intro-photo">
+          <img src="../assets/kitchen-table.webp" alt="Fresh pasta dough, a rolling pin and a bowl of tagliatelle on the worktop." width="1024" height="1536" loading="lazy">
+        </figure>
+      </div>
+      <div class="cafe-film" data-film-layout="story">
         <div class="film-frames">
           <section class="film-shot" data-clip="twirl" data-tone="dark" data-position="current" id="film-twirl" aria-labelledby="twirl-title">
             <div class="shot-copy">
-              <h2 id="twirl-title">On the <em>fork.</em></h2>
-              <p class="shot-desc">Fresh ribbons fold around the tines.</p>
+              <h3 id="twirl-title">On the <em>fork.</em></h3>
+              <p class="shot-desc">Broad tagliatelle ribbons catch the sauce in every fold. Give the fork a turn and taste.</p>
             </div>
             <div class="shot-visual">
               <div class="shot-art">
@@ -89,8 +103,8 @@
 
           <section class="film-shot" data-clip="oven" data-tone="dark" data-position="below" id="film-layers" aria-labelledby="layers-title">
             <div class="shot-copy">
-              <h2 id="layers-title">By the <em>slice.</em></h2>
-              <p class="shot-desc">Tomato, fior di latte and basil on a blistered crust.</p>
+              <h3 id="layers-title">By the <em>slice.</em></h3>
+              <p class="shot-desc">Tomato, fior di latte and basil. Lift a slice and watch the melted cheese stretch back to the crust.</p>
               <button class="text-link" data-study type="button" aria-haspopup="dialog">Explore the slice <span aria-hidden="true">↗</span></button>
             </div>
             <div class="shot-visual">
@@ -106,8 +120,8 @@
 
           <section class="film-shot" data-clip="plate" data-tone="dark" data-position="below" id="film-serve" aria-labelledby="serve-title">
             <div class="shot-copy">
-              <h2 id="serve-title">Pasta <em>pronta.</em></h2>
-              <p class="shot-desc">Parmesan, fresh herbs and a final turn of the fork.</p>
+              <h3 id="serve-title">Pasta <em>pronta.</em></h3>
+              <p class="shot-desc">Parmesan and fresh herbs go on just before the plate leaves the counter.</p>
               <a class="text-link" href="#menu">View menu <span aria-hidden="true">↘</span></a>
             </div>
             <div class="shot-visual">
@@ -119,8 +133,8 @@
           </section>
         </div>
 
-      </section>
-    </div>
+      </div>
+    </section>
 
     <dialog class="food-study" aria-labelledby="study-title">
       <header>
@@ -143,11 +157,15 @@
           <div>
             <h2 id="menu-title">On the <em>menu.</em></h2>
           </div>
-          <p>Browse here and order at the café. Ask the counter team about today’s selection and allergens.</p>
+          <p>Pick a pizza for the table or a bowl of pasta for yourself. Order at the café and ask the team about today’s selection and allergens.</p>
           <div class="filters" role="group" aria-label="Filter menu" hidden>
             <button data-filter="All" type="button" aria-pressed="true" aria-controls="menu-list">All</button>
             <button data-filter="Pizza" type="button" aria-pressed="false" aria-controls="menu-list">Pizza</button>
             <button data-filter="Pasta" type="button" aria-pressed="false" aria-controls="menu-list">Pasta</button>
+          </div>
+          <div class="menu-browse" role="group" aria-label="Browse menu categories" hidden>
+            <button data-browse="-1" aria-label="Previous menu category" aria-controls="menu-list" type="button"><span aria-hidden="true">←</span></button>
+            <button data-browse="1" aria-label="Next menu category" aria-controls="menu-list" type="button"><span aria-hidden="true">→</span></button>
           </div>
         </div>
         <div class="menu-list" id="menu-list" role="region" aria-label="Pizza and pasta dishes" tabindex="0">
@@ -181,12 +199,26 @@
       <div class="counter-layout page-width">
         <div class="counter-copy" data-reveal>
           <h2 id="counter-title">At the <em>oven.</em></h2>
+          <p>The hot oven floor sets the base. A turn brings the pale side closer to the flame so the rim blisters all the way around.</p>
           <button class="text-link" type="button" data-action="turn" hidden>Turn the pizza</button>
           <span class="visually-hidden" role="status" data-status></span>
         </div>
         <figure class="model-stage" data-stage="oven">
           <img src="../assets/oven-interior.webp" alt="A margherita baking beside glowing logs under a brick arch" width="1440" height="960" loading="lazy">
           <canvas aria-hidden="true"></canvas>
+        </figure>
+      </div>
+    </section>
+
+    <section id="table" class="table-scene" aria-labelledby="table-title">
+      <div class="table-layout page-width">
+        <div class="table-copy">
+          <h2 id="table-title">Pass the <em>plates.</em></h2>
+          <p>Split a Margherita, share a bowl of tagliatelle, and save the last piece of crust for the sauce.</p>
+          <a class="outline-link table-menu-link" href="#menu">Explore the menu <span aria-hidden="true">↑</span></a>
+        </div>
+        <figure class="table-visual">
+          <img src="../assets/pizza.webp" alt="A pizza with melted mozzarella and basil, fresh from the oven." width="1200" height="800" loading="lazy" decoding="async">
         </figure>
       </div>
     </section>

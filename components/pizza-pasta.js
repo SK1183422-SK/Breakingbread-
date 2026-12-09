@@ -5,10 +5,14 @@ const hero = document.querySelector(".pizza-hero");
 const menu = document.querySelector(".menu-section");
 const spread = menu.querySelector(".menu-spread");
 const dishes = menu.querySelector(".menu-list");
+const filters = menu.querySelector(".filters");
+const browse = menu.querySelector(".menu-browse");
+const [previousCategory, nextCategory] = browse.querySelectorAll("button");
 const trackViewport = matchMedia("(min-width: 1000px) and (min-height: 760px)");
 let pendingFrame = 0;
 let menuInView = false;
 let manualTrack = false;
+let filterScrollTop = null;
 
 async function prepareHero() {
   const figure = hero.querySelector("[data-hero-photo]");
@@ -85,24 +89,42 @@ hero.addEventListener("pointermove", event => {
 });
 hero.addEventListener("pointerleave", resetPointer);
 
+function updateMenuControls() {
+  const extent = dishes.scrollWidth - dishes.clientWidth;
+  browse.hidden = extent < 2;
+  previousCategory.setAttribute("aria-disabled", String(dishes.scrollLeft < 2));
+  nextCategory.setAttribute("aria-disabled", String(extent - dishes.scrollLeft < 2));
+  if (!prefersGentleMotion()) {
+    const progress = extent > 0 ? dishes.scrollLeft / extent : .5;
+    dishes.style.setProperty("--menu-travel", progress.toFixed(3));
+  }
+}
+
+function readMenuTrack() {
+  const pin = parseFloat(getComputedStyle(spread).top);
+  const travel = parseFloat(getComputedStyle(menu, "::after").height);
+  if (!Number.isFinite(pin) || !(travel > 0)) return null;
+  const start = menu.getBoundingClientRect().top + parseFloat(getComputedStyle(menu).paddingTop);
+  return {distance: pin - start, travel};
+}
+
 function renderScroll() {
   pendingFrame = 0;
   if (prefersGentleMotion()) return;
 
   const heroBounds = hero.getBoundingClientRect();
   if (heroBounds.bottom > 0) {
-    hero.style.setProperty("--hero-scroll", Math.max(0, -heroBounds.top / heroBounds.height).toFixed(3));
+    const progress = Math.max(0, -heroBounds.top / heroBounds.height);
+    const retreat = Math.min(1, Math.max(0, (progress - .09) / .65));
+    hero.style.setProperty("--hero-scroll", progress.toFixed(3));
+    hero.style.setProperty("--hero-retreat", retreat.toFixed(3));
   }
 
   if (!menuInView || manualTrack || !trackViewport.matches || menu.querySelector("[data-category][hidden]")) return;
-  const menuStyle = getComputedStyle(menu);
-  const start = menu.getBoundingClientRect().top + parseFloat(menuStyle.paddingTop);
-  const pin = parseFloat(getComputedStyle(spread).top);
-  const travel = parseFloat(getComputedStyle(menu, "::after").height);
-  if (!Number.isFinite(pin) || !(travel > 0)) return;
-  const progress = Math.min(1, Math.max(0, (pin - start) / travel));
+  const track = readMenuTrack();
+  if (!track) return;
+  const progress = Math.min(1, Math.max(0, track.distance / track.travel));
   dishes.scrollLeft = progress * (dishes.scrollWidth - dishes.clientWidth);
-  dishes.style.setProperty("--menu-travel", progress.toFixed(3));
 }
 
 function queueScroll() {
@@ -121,17 +143,30 @@ dishes.addEventListener("wheel", event => {
 }, {passive: true});
 dishes.addEventListener("pointerdown", () => { manualTrack = true; }, {passive: true});
 dishes.addEventListener("keydown", () => { manualTrack = true; });
-dishes.addEventListener("scroll", () => {
-  if (prefersGentleMotion() || (trackViewport.matches && !manualTrack)) return;
-  const extent = dishes.scrollWidth - dishes.clientWidth;
-  if (extent > 0) dishes.style.setProperty("--menu-travel", (dishes.scrollLeft / extent).toFixed(3));
-}, {passive: true});
+dishes.addEventListener("scroll", updateMenuControls, {passive: true});
 
-menu.querySelector(".filters").addEventListener("click", event => {
+browse.addEventListener("click", event => {
+  const button = event.target.closest("[data-browse]");
+  if (!button || button.getAttribute("aria-disabled") === "true") return;
+  manualTrack = true;
+  dishes.scrollBy({
+    left: Number(button.dataset.browse) * dishes.clientWidth,
+    behavior: prefersGentleMotion() ? "instant" : "smooth"
+  });
+});
+
+// Read the current pin before the shared filter hides categories and releases it.
+filters.addEventListener("click", event => {
+  const filter = event.target.closest("[data-filter]");
+  const track = filter && filter.dataset.filter !== "All" ? readMenuTrack() : null;
+  filterScrollTop = track?.distance > 0 ? Math.max(0, window.scrollY - track.distance) : null;
+}, {capture: true});
+filters.addEventListener("click", event => {
   if (!event.target.closest("[data-filter]")) return;
+  if (filterScrollTop !== null) window.scrollTo({top: filterScrollTop, behavior: "instant"});
   dishes.scrollLeft = 0;
-  dishes.style.removeProperty("--menu-travel");
   manualTrack = false;
+  updateMenuControls();
   queueScroll();
 });
 
@@ -145,12 +180,18 @@ const reveals = new IntersectionObserver(entries => {
 document.querySelectorAll("[data-reveal]").forEach(element => reveals.observe(element));
 
 window.addEventListener("scroll", queueScroll, {passive: true});
-window.addEventListener("resize", queueScroll);
+window.addEventListener("resize", () => {
+  updateMenuControls();
+  queueScroll();
+});
 subscribeToMotion(() => {
   resetPointer();
   hero.style.removeProperty("--hero-scroll");
+  hero.style.removeProperty("--hero-retreat");
   dishes.style.removeProperty("--menu-travel");
   endEntrance();
+  updateMenuControls();
   queueScroll();
 });
+updateMenuControls();
 queueScroll();
