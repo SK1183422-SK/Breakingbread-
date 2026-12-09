@@ -1,0 +1,111 @@
+import {initializeTextMotion} from "./text-motion.js";
+import {makeCounterScene} from "./counter-scene.js";
+import {cloche} from "./table-models.js";
+import {initializeMotion,prefersGentleMotion as gentle,subscribeToMotion} from "./motion-preference";
+initializeMotion();
+initializeTextMotion();
+const T=window.THREE;
+function makeStage(el){
+  const canvas=el.querySelector("canvas"),kind=el.dataset.stage;
+  if(kind==="oven"||kind==="espresso")return makeCounterScene(el);
+  if(kind!=="service"||!canvas)return null;
+  let renderer;
+  const context=T&&canvas.getContext("webgl2",{antialias:false,alpha:true,powerPreference:"low-power"});
+  if(context){try{renderer=new T.WebGLRenderer({canvas,context,antialias:false,alpha:true,powerPreference:"low-power"});}catch{/* Keep the photographic poster visible. */}}
+  if(!renderer){if(kind==="service")el.hidden=true;return null;}
+  renderer.setClearColor(0,0);renderer.outputColorSpace=T.SRGBColorSpace;
+  const scene=new T.Scene(),camera=new T.PerspectiveCamera(34,1,.1,60);
+  camera.position.set(0,0,8);
+  scene.add(new T.HemisphereLight(0xfff2dc,0x8c6950,2));
+  const key=new T.DirectionalLight(0xffedd4,2.5);key.position.set(-3,5,5);scene.add(key);
+  const rim=new T.DirectionalLight(0xffc982,1.65);rim.position.set(4,2,-2);scene.add(rim);
+  const base=new T.Group();scene.add(base);
+  const model=cloche();base.add(model);
+  let visible=false,raf=0,last=0,elapsed=0,action="",actionStart=0,width=0,height=0;
+  let x=0,aimX=0,drag=0,dragOrigin=null;
+  function dimensions(){
+    width=el.clientWidth;height=el.clientHeight;if(width<1||height<1)return;
+    renderer.setPixelRatio(Math.min(devicePixelRatio,width<600?1.5:1.65));renderer.setSize(width,height,false);camera.aspect=width/height;
+    const vertical=Math.max(3.15,4.32/camera.aspect);
+    camera.position.z=vertical/(2*Math.tan(THREE.MathUtils.degToRad(17)));
+    camera.updateProjectionMatrix();wake();
+  }
+  function draw(now){
+    raf=0;if(!visible||document.hidden||!model||!height)return;
+    if(!gentle())elapsed+=Math.min(.15,(now-(last||now))/1000);
+    last=now;x+=(aimX-x)*.1;
+    base.rotation.set(.47,-.24+(gentle()?0:x*.23+Math.sin(elapsed*.32)*.065)+drag,0);
+    base.position.y=.05;
+    model.userData.animate(elapsed,action,gentle()?2:(now-actionStart)/1000);
+    renderer.render(scene,camera);el.dataset.ready="true";
+    if(!gentle())wake();
+  }
+  function wake(){if(!raf&&visible&&!document.hidden)raf=requestAnimationFrame(draw);}
+  el.addEventListener("pointermove",e=>{
+    if(gentle())return;const r=el.getBoundingClientRect();aimX=((e.clientX-r.left)/r.width-.5)*2;
+    if(dragOrigin)drag=Math.max(-1.2,Math.min(1.2,dragOrigin.angle+(e.clientX-dragOrigin.x)/150));
+    wake();
+  });
+  el.addEventListener("pointerdown",e=>{if(e.isPrimary&&!gentle()){dragOrigin={x:e.clientX,angle:drag};el.setPointerCapture(e.pointerId);}});
+  el.addEventListener("lostpointercapture",()=>{dragOrigin=null;});el.addEventListener("pointerleave",()=>{aimX=0;});
+  new ResizeObserver(dimensions).observe(el);
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible){last=0;wake();}else{cancelAnimationFrame(raf);raf=0;}},{rootMargin:"35px"}).observe(el);
+  canvas.addEventListener("webglcontextlost",e=>{e.preventDefault();visible=false;delete el.dataset.ready;});
+  canvas.addEventListener("webglcontextrestored",()=>{visible=true;dimensions();});
+  dimensions();
+  return {wake,act(type){action=type;actionStart=performance.now();wake();}};
+}
+const stages=[],registry=new Map();
+for(const el of document.querySelectorAll("[data-stage]")){
+  const near=new IntersectionObserver(([entry])=>{
+    if(!entry.isIntersecting)return;
+    near.disconnect();const stage=makeStage(el);
+    if(stage){stages.push(stage);registry.set(el,stage);}
+  },{rootMargin:"100px"});
+  near.observe(el);
+
+}
+const wakeStages=()=>stages.forEach(stage=>stage.wake());
+subscribeToMotion(wakeStages);
+document.addEventListener("visibilitychange",wakeStages);
+window.addEventListener("pageshow",wakeStages);
+const counter=document.querySelector(".counter");
+if(counter){
+  const stage=registry.get(counter.querySelector("[data-stage]"));
+  for(const button of counter.querySelectorAll("[data-action]"))button.onclick=()=>{
+    const action=button.dataset.action;stage?.act(action);
+    counter.querySelector("[data-status]").textContent={turn:"The pizza has been turned.",pour:"An espresso shot has been poured.",scatter:"Cocoa has been scattered."}[action];
+
+  };
+  const menu=document.querySelector(".menu-model");
+  const poster=menu.querySelector("img:not([hidden])"),firstSrc=poster.src,firstAlt=poster.alt;
+  const altPhoto=menu.querySelector("[data-alternate]");
+  for(const button of document.querySelectorAll("[data-filter]"))button.onclick=()=>{
+    const filter=button.dataset.filter,alternate=filter==="Pizza"||filter==="Dessert";
+    poster.src=alternate?altPhoto.src:firstSrc;poster.alt=alternate?(filter==="Pizza"?"Margherita with basil":"Cocoa-dusted tiramisu"):firstAlt;
+    menu.setAttribute("aria-label",poster.alt);
+    document.querySelectorAll("[data-filter]").forEach(b=>b.setAttribute("aria-pressed",String(b===button)));
+    for(const group of document.querySelectorAll("[data-category]")){
+      group.hidden=filter!=="All"&&filter!==group.dataset.category;
+
+    }
+  };
+}
+const service=document.querySelector(".studio-model");
+if(service)document.querySelectorAll(".services details").forEach(details=>details.addEventListener("toggle",()=>{if(details.open)registry.get(service)?.act("lift");}));
+const brief=document.querySelector("#brief");
+if(brief){
+  document.querySelectorAll("[data-brief]").forEach(b=>b.onclick=()=>brief.showModal());
+  brief.querySelector(".close").onclick=()=>brief.close();
+  brief.querySelector("form").onsubmit=e=>{
+    e.preventDefault();const data=new FormData(e.target);
+    const file=new Blob(["Breaking Bread / Project brief\n\nProject: "+data.get("project")+"\nFocus: "+data.get("interest")+"\n\n"+data.get("notes")+"\n"],{type:"text/plain;charset=utf-8"});
+    const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download="Breaking-Bread-project-brief.txt";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+    brief.querySelector("#result").textContent="Your brief is ready in your downloads.";
+  };
+  brief.addEventListener("click",e=>{const r=brief.getBoundingClientRect();if(e.target===brief&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))brief.close();});
+}
+for(const el of document.querySelectorAll(".cafe-card")){
+  el.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse"||gentle())return;const r=el.getBoundingClientRect();el.style.setProperty("--ry",((e.clientX-r.left)/r.width*5-2.5)+"deg");el.style.setProperty("--rx",(2-(e.clientY-r.top)/r.height*4)+"deg");});
+  el.addEventListener("pointerleave",()=>{el.style.removeProperty("--ry");el.style.removeProperty("--rx");});
+}

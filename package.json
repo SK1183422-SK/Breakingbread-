@@ -1,0 +1,34 @@
+{
+  "name": "breaking-bread-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Breaking Bread hospitality studio, Pizza & Pasta and Dessert & Coffee",
+  "packageManager": "pnpm@11.25.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SK1183422-SK/Breakingbread-.git"
+  },
+  "scripts": {
+    "dev": "pnpm run build && pnpm run preview",
+    "preview": "esbuild --servedir=. --serve=127.0.0.1:8000",
+    "build": "tsc --noEmit && tailwindcss -i styles/effects.css -o assets/site-effects.css --minify && node scripts/build-effects.mjs"
+  },
+  "dependencies": {
+    "@react-three/fiber": "^9.8.2",
+    "framer-motion": "^12.23.24",
+    "gsap": "3.13.0",
+    "lucide-react": "^0.468.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.13",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@types/three": "0.180.0",
+    "esbuild": "^0.25.12",
+    "tailwindcss": "^4.1.13",
+    "typescript": "~5.9.3"
+  }
+}

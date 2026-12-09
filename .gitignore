@@ -1,0 +1,40 @@
+# Local installation and independent reference checkouts
+node_modules/
+/.pnpm-store/
+/liquid-glass-js/
+/react-three-fiber/
+
+# Local previews, ZIP exports, caches and credentials
+/output/
+/.wrangler/
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+*.pem
+*.key
+*.log
+*.tsbuildinfo
+__pycache__/
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Rebuilt by pnpm build. Handwritten CSS and media live alongside these.
+/assets/site-effects.css
+/assets/pill-nav.js
+/assets/pill-nav-LICENSE.txt
+/assets/home-effects.js
+/assets/home-effects-LICENSE.txt
+/assets/kitchen-story.js
+/assets/kitchen-story-LICENSE.txt
+/assets/kitchen-controls.js
+/assets/kitchen-controls-LICENSE.txt
+/assets/cafe-film.js
+/assets/cafe-film-LICENSE.txt
+/assets/models-studio.js
+/assets/models-pizza.js
+/assets/models-coffee.js
+/assets/table-scenes.js
