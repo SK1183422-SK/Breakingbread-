@@ -9,7 +9,8 @@ for (const [name, source] of [
   ["home-effects", "home-effects.tsx"],
   ["kitchen-story", "kitchen-story.jsx"],
   ["kitchen-controls", "kitchen-controls.js"],
-  ["cafe-film", "cafe-film.js"]
+  ["cafe-film", "cafe-film.js"],
+  ["pizza-pasta", "pizza-pasta.js"]
 ]) {
   const result = await build({
     entryPoints: ["components/" + source],

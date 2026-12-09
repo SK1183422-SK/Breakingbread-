@@ -6,6 +6,7 @@ if(feature)initialize(feature);
 
 function initialize(host){
   const runway=host.parentElement;
+  const story=host.dataset.filmLayout==="story";
   const shots=Array.from(host.querySelectorAll(".film-shot"));
   shots[0].addEventListener("animationend",()=>{host.dataset.introEnded="true";},{once:true});
   const clips=shots.map(shot=>shot.querySelector("video"));
@@ -13,6 +14,7 @@ function initialize(host){
   const play=host.querySelector("[data-film-play]");
   const time=host.querySelector("[data-film-time]");
   const seek=host.querySelector("[data-film-seek]");
+  const shotNumber=host.querySelector("[data-shot-number]");
   const dialog=document.querySelector(".food-study");
   const openStudy=setupFoodStudy(dialog,document.documentElement.dataset.site);
   const portrait=host.querySelector(".slice-portrait");
@@ -24,14 +26,20 @@ function initialize(host){
   const len=()=>Number.isFinite(clips[index].duration)?clips[index].duration:lengths[index];
   const bounded=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
   function renderTime(){
+    if(!seek&&!time)return;
     const seconds=clips[index].currentTime||0,total=len();
-    seek.value=seconds/total*1000;seek.setAttribute("aria-valuetext",seconds.toFixed(1)+" of "+total.toFixed(1)+" seconds");
-    time.textContent=seconds.toFixed(1).padStart(4,"0")+" s";
+    if(seek){
+      seek.value=seconds/total*1000;
+      seek.setAttribute("aria-valuetext",seconds.toFixed(1)+" of "+total.toFixed(1)+" seconds");
+    }
+    if(time)time.textContent=seconds.toFixed(1).padStart(4,"0")+" s";
     host.style.setProperty("--played",String(seconds/total));
   }
   function controls(){
     const state=mode==="play"?"Pause film":mode==="finished"?"Replay film":"Play film";
-    play.setAttribute("aria-label",state);play.title=state;play.dataset.running=String(mode==="play");
+    if(play){
+      play.setAttribute("aria-label",state);play.title=state;play.dataset.running=String(mode==="play");
+    }
     host.dataset.mode=mode;
   }
   function tick(){
@@ -48,7 +56,7 @@ function initialize(host){
       result?.catch(error=>{if(error.name!=="AbortError"&&index===clips.indexOf(video)&&mode==="play"){
         mode="paused";controls();cancelAnimationFrame(frame);frame=0;
       }});
-      frame=requestAnimationFrame(tick);
+      if(seek||time)frame=requestAnimationFrame(tick);
     }else if(explicit)renderTime();
     controls();
   }
@@ -58,10 +66,10 @@ function initialize(host){
     document.documentElement.dataset.filmTone=host.dataset.tone=shots[i].dataset.tone;
     shots.forEach((shot,n)=>{
       shot.dataset.position=n<i?"above":n>i?"below":"current";
-      shot.inert=n!==i;shot.setAttribute("aria-hidden",String(n!==i));
-      tabs[n].setAttribute("aria-pressed",String(n===i));
+      if(!story){shot.inert=n!==i;shot.setAttribute("aria-hidden",String(n!==i));}
+      tabs[n]?.setAttribute("aria-pressed",String(n===i));
     });
-    host.querySelector("[data-shot-number]").textContent=String(i+1).padStart(2,"0");
+    if(shotNumber)shotNumber.textContent=String(i+1).padStart(2,"0");
     const video=clips[i];pendingSeek=bounded(progress,0,.995);
     // A simple static server may offer no byte ranges. Give its small clip a
     // seekable local URL when the visitor first tries to scrub that clip.
@@ -91,24 +99,29 @@ function initialize(host){
     v.addEventListener("error",()=>{shots[i].dataset.unavailable="true";if(i===index){mode="paused";reconcile();}});
     v.addEventListener("ended",()=>{
       if(i!==index||mode!=="play")return;
-      if(index+1<clips.length)show(index+1);
+      if(!story&&index+1<clips.length)show(index+1);
       else{mode="finished";reconcile(true);}
     });
   });
   tabs.forEach((tab,i)=>{
-    tab.onclick=()=>{if(mode==="finished")mode="paused";show(i);};
+    tab.onclick=()=>{
+      if(mode==="finished")mode="paused";
+      show(i);
+      if(story)shots[i].scrollIntoView({block:"start",behavior:"instant"});
+    };
     tab.onkeydown=e=>{
       if(!["Home","End","ArrowLeft","ArrowRight"].includes(e.key))return;
       e.preventDefault();const n=e.key==="Home"?0:e.key==="End"?shots.length-1:(i+(e.key==="ArrowLeft"?-1:1)+shots.length)%shots.length;
       tabs[n].focus();tabs[n].click();
     };
   });
-  play.onclick=()=>{
+  play?.addEventListener("click",()=>{
     const replay=mode==="finished"||clips[index].ended;
     mode=mode==="play"?"paused":"play";
-    if(replay)show(0);else reconcile(true);
-  };
-  seek.oninput=()=>{mode="paused";show(index,Number(seek.value)/1000);};
+    if(story&&!visible)shots[index].scrollIntoView({block:"start",behavior:"instant"});
+    if(replay)show(story?index:0);else reconcile(true);
+  });
+  seek?.addEventListener("input",()=>{mode="paused";show(index,Number(seek.value)/1000);});
   host.querySelectorAll("[data-study]").forEach(button=>button.onclick=()=>{
     resumeAfterStudy=mode==="play";mode="paused";reconcile();openStudy();
   });
@@ -117,14 +130,39 @@ function initialize(host){
     scrollFrame=0;
     const y=window.scrollY;if(y===lastScroll)return;lastScroll=y;
     if(prefersGentleMotion()||dialog.open)return;
-    const rect=runway.getBoundingClientRect(),travel=runway.offsetHeight-host.offsetHeight;
-    if(travel<1||rect.top>1||rect.bottom<host.offsetHeight-2)return;
-    const p=bounded(-rect.top/travel,0,.99999)*shots.length;
+    const inset=parseFloat(getComputedStyle(host).top)||0;
+    const top=runway.getBoundingClientRect().top+runway.clientTop;
+    const travel=runway.clientHeight-host.offsetHeight;
+    if(travel<1||top>inset+1||inset-top>travel+2)return;
+    const p=bounded((inset-top)/travel,0,.99999)*shots.length;
     mode="paused";show(Math.floor(p),p%1);
   }
-  window.addEventListener("scroll",()=>{if(!scrollFrame)scrollFrame=requestAnimationFrame(scroll);},{passive:true});
-  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;reconcile();},{threshold:0}).observe(host);
+  function followStory(){
+    scrollFrame=0;
+    if(dialog.open)return;
+    const middle=window.innerHeight*.57;
+    const bounds=shots.map(shot=>shot.getBoundingClientRect());
+    const motion=!prefersGentleMotion();
+    let active=-1;
+    shots.forEach((shot,i)=>{
+      const rect=bounds[i],next=bounds[i+1];
+      if(rect.top<=middle&&rect.bottom>middle)active=i;
+      const cover=motion&&next ? bounded((rect.bottom-next.top)/rect.height,0,1) : 0;
+      shot.style.setProperty("--chapter-cover",cover.toFixed(2));
+    });
+    const wasVisible=visible;
+    visible=active!==-1;
+    if(visible&&active!==index){
+      if(mode==="finished")mode=prefersGentleMotion()?"paused":"play";
+      show(active);
+    }else if(visible!==wasVisible)reconcile();
+  }
+  const onScroll=story?followStory:scroll;
+  window.addEventListener("scroll",()=>{if(!scrollFrame)scrollFrame=requestAnimationFrame(onScroll);},{passive:true});
+  if(story)window.addEventListener("resize",followStory);
+  else new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;reconcile();},{threshold:0}).observe(host);
   document.addEventListener("visibilitychange",()=>reconcile());
-  subscribeToMotion(()=>{if(prefersGentleMotion())mode="paused";reconcile();});
+  subscribeToMotion(()=>{if(prefersGentleMotion())mode="paused";if(story)followStory();reconcile();});
   host.dataset.enhanced="true";show(0);
+  if(story)followStory();
 }

@@ -203,7 +203,7 @@ export function makeCounterScene(el) {
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;last=0;if(visible){setup();wake();}else{cancelAnimationFrame(raf);raf=0;}}).observe(el);
   photo.addEventListener("load",setup,{once:true});setup();
   return {wake,act(type){
-    if(type==="turn"){turnFrom=angle();turnTo=turnFrom+Math.PI*.55;}
+    if(type==="turn"){turnFrom=prefersGentleMotion()?turnTo:angle();turnTo=turnFrom+Math.PI*.55;}
     started=elapsed;action=type;wake();
   }};
 }
