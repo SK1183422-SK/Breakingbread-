@@ -58,17 +58,6 @@ function addPhotoSheets(holder,defs,source,kind,prefix){
   }
 }
 
-export function setupSlicePortrait(figure){
-  const source=figure.querySelector("img");
-  const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg");
-  svg.setAttribute("width","0");svg.setAttribute("height","0");svg.setAttribute("aria-hidden","true");
-  const defs=document.createElementNS(ns,"defs");svg.append(defs);
-  const holder=document.createElement("span");holder.className="slice-sheets";
-  holder.setAttribute("aria-hidden","true");figure.append(svg,holder);
-  addPhotoSheets(holder,defs,source.currentSrc||source.src,"pizza","hero-slice");
-  figure.dataset.layered="true";
-}
-
 export function setupFoodStudy(dialog,kind){
   const stage=dialog.querySelector(".study-scene"),range=dialog.querySelector("input"),original=stage.querySelector("img");
   const fallback=stage.querySelector(".study-sheets");

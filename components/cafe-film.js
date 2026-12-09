@@ -1,5 +1,5 @@
 import {prefersGentleMotion,subscribeToMotion} from "./motion-preference";
-import {setupFoodStudy, setupSlicePortrait} from "./food-study";
+import {setupFoodStudy} from "./food-study";
 
 const feature=document.querySelector(".cafe-film");
 if(feature)initialize(feature);
@@ -17,8 +17,6 @@ function initialize(host){
   const shotNumber=host.querySelector("[data-shot-number]");
   const dialog=document.querySelector(".food-study");
   const openStudy=setupFoodStudy(dialog,document.documentElement.dataset.site);
-  const portrait=host.querySelector(".slice-portrait");
-  if(portrait)setupSlicePortrait(portrait);
   const lengths=clips.map(v=>Number(v.dataset.seconds));
   const localCopies=new WeakMap();
   let index=0,mode=prefersGentleMotion()?"paused":"play",visible=false,frame=0;
