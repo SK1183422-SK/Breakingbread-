@@ -37,7 +37,7 @@ export function initializeTextMotion() {
     }
   });
   function register(el) {
-    if (targets.has(el) || el.closest(".sr-only,.visually-hidden,svg,.kitchen-story,.kitchen-dock,.cafe-film,.food-study") || !el.textContent.trim()) return;
+    if (targets.has(el) || el.closest(".sr-only,.visually-hidden,svg,.kitchen-story,.photo-hero,.kitchen-dock,.cafe-film,.food-study") || !el.textContent.trim()) return;
     targets.add(el);
     el.dataset.ink = el.matches("button,a,summary") ? "control" : "type";
     el.style.setProperty("--ink-delay", (-.53 * (phase++ % 9)) + "s");

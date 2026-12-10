@@ -1,0 +1,17 @@
+Breaking Bread — homepage hero photography
+
+The following are real photographs, downloaded from Pexels on 10 December 2026.
+Food photographs are cropped in the page with SVG masks; no food is generated.
+License: https://www.pexels.com/license/
+
+home-hero-sourdough.webp (converted from the source JPEG)
+Photographer: Geraud pfeiffer
+https://www.pexels.com/photo/freshly-baked-golden-loaf-on-white-surface-6605209/
+
+home-hero-margherita.webp (converted from the source JPEG)
+Photographer: Rene Strgar
+https://www.pexels.com/photo/fresh-margherita-pizza-with-basil-on-wooden-board-32872596/
+
+home-hero-tiramisu.webp (converted from the source JPEG)
+Photographer: mehmetakifarts
+https://www.pexels.com/photo/delicious-tiramisu-slice-on-wooden-table-36270709/
