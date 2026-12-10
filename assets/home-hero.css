@@ -52,20 +52,21 @@
   pointer-events: none;
   overflow: visible;
   transform-origin: center;
-  animation: home-hero-float var(--accent-cycle, 5.2s) ease-in-out infinite;
+  /* Rasterize the warm glow once; float and shine only composite this small SVG. */
+  filter: drop-shadow(0 0 4px #d69b5770);
+  will-change: transform, opacity;
+  animation: home-hero-float var(--accent-cycle, 5.2s) ease-in-out infinite, home-hero-gleam 4.4s ease-in-out infinite;
 }
-#top.photo-hero .food-rays { animation-delay: -1.6s; }
-#top.photo-hero .hero-spark path, #top.photo-hero .food-rays path { animation: home-hero-gleam 4.4s ease-in-out infinite; }
-#top.photo-hero .hero-spark path { animation-delay: -.5s; }
-#top.photo-hero .food-rays path:nth-child(2) { animation-delay: -.7s; }
-#top.photo-hero .food-rays path:nth-child(3) { animation-delay: -1.4s; }
+#top.photo-hero .hero-spark { animation-delay: 0s, -.5s; }
+#top.photo-hero .food-rays { animation-delay: -1.6s, -1.2s; }
+#top.photo-hero[data-accents-paused] .hero-spark, #top.photo-hero[data-accents-paused] .food-rays { animation-play-state: paused; }
 @keyframes home-hero-float {
   0%, 100% { transform: translate3d(0, 0, 0) rotate(var(--accent-tilt)) scale(1); }
   50% { transform: translate3d(1px, -4px, 0) rotate(calc(var(--accent-tilt) + 4deg)) scale(1.035); }
 }
 @keyframes home-hero-gleam {
-  0%, 70%, 100% { stroke: var(--accent-stroke); opacity: .85; filter: drop-shadow(0 0 0 #d69b5700); }
-  35% { stroke: #d69b57; opacity: 1; filter: drop-shadow(0 0 4px #d69b5770); }
+  0%, 70%, 100% { opacity: .72; }
+  35% { opacity: 1; }
 }
 #top.photo-hero .hero-controls { position: relative; z-index: 8; grid-column: 1; grid-row: 2; display: flex; align-items: center; flex-wrap: wrap; width: max-content; max-width: calc(100vw - 2 * var(--pad)); gap: 20px; }
 #top.photo-hero .food-picker { display: flex; align-items: center; gap: 18px; }

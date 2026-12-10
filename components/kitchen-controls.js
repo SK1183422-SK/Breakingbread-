@@ -149,22 +149,51 @@ const host=document.querySelector(".kitchen-story");
 if(host)initializeStory(host);
 function glassDock(dock){
   const links=[...dock.querySelectorAll("a")];
-  function magnify(x){
-    for(const link of links){
-      const rect=link.getBoundingClientRect();
-      const distance=Math.abs(x-rect.left-rect.width/2)/rect.width;
+  let geometry=[],geometryDirty=true,pointerX=Infinity,frame=0;
+  function magnify(){
+    frame=0;
+    if(geometryDirty){
+      geometry=links.map(link=>{
+        const rect=link.getBoundingClientRect();
+        return {link,center:rect.left+rect.width/2,width:rect.width||1};
+      });
+      geometryDirty=false;
+    }
+    for(const {link,center,width} of geometry){
+      const distance=Math.abs(pointerX-center)/width;
       const weight=Math.exp(-1.02*distance*distance);
       link.style.setProperty("--mag",1+weight*.55);
       link.style.setProperty("--lift",-weight*8+"px");
     }
   }
-  dock.onpointermove=e=>{if(e.pointerType==="mouse"&&!prefersGentleMotion())magnify(e.clientX);};
-  dock.onpointerleave=()=>magnify(Infinity);
+  function schedule(x){
+    pointerX=x;
+    if(!frame)frame=requestAnimationFrame(magnify);
+  }
+  function invalidateGeometry(){
+    geometryDirty=true;
+    if(Number.isFinite(pointerX))schedule(pointerX);
+  }
+  dock.onpointerenter=e=>{
+    if(e.pointerType!=="mouse"||prefersGentleMotion())return;
+    geometryDirty=true;
+    schedule(e.clientX);
+  };
+  dock.onpointermove=e=>{if(e.pointerType==="mouse"&&!prefersGentleMotion())schedule(e.clientX);};
+  dock.onpointerleave=()=>{
+    cancelAnimationFrame(frame);frame=0;pointerX=Infinity;
+    for(const link of links){
+      link.style.removeProperty("--mag");
+      link.style.removeProperty("--lift");
+    }
+  };
+  window.addEventListener("resize",invalidateGeometry,{passive:true});
   // Capsule signed-distance field adapted from dashersw/liquid-glass-js (MIT).
   // Encode its rim normals once per resize for the browser's live backdrop.
   const map=document.querySelector("#kitchen-glass feImage");
   if(!map)return;
   new ResizeObserver(()=>{
+    invalidateGeometry();
     const w=dock.offsetWidth,h=dock.offsetHeight,r=h/2;
     const canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;
     const ctx=canvas.getContext("2d"),pixels=ctx.createImageData(w,h);

@@ -51,41 +51,64 @@ function MasonryGallery({ photos, still }: { photos: ReviewPhoto[]; still: boole
     const tiles = Array.from(container.children) as HTMLElement[];
     const faces = tiles.map(tile => tile.firstElementChild as HTMLElement);
     let ready = false;
+    let frame = 0;
+    let geometry: { width: number; columns: number; gap: number; sizes: number[] } | undefined;
+    let positions: { x: number; y: number }[] = [];
+    let height = -1;
     function layout() {
       const styles = getComputedStyle(container);
       const columns = Number(styles.getPropertyValue("--columns"));
       const gap = parseFloat(styles.columnGap);
-      const heights = Array<number>(columns).fill(0);
       const sizes = tiles.map(tile => tile.offsetHeight);
-      const width = (container.clientWidth + gap) / columns;
+      const containerWidth = container.clientWidth;
+      if (geometry && geometry.width === containerWidth && geometry.columns === columns &&
+        geometry.gap === gap && sizes.every((size, index) => size === geometry!.sizes[index])) return;
+      geometry = { width: containerWidth, columns, gap, sizes };
+      const heights = Array<number>(columns).fill(0);
+      const width = (containerWidth + gap) / columns;
+      const nextPositions: typeof positions = [];
       tiles.forEach((tile, index) => {
         const column = heights.indexOf(Math.min(...heights));
         const position = { x: width * column, y: heights[column] };
+        nextPositions.push(position);
         heights[column] += sizes[index] + gap;
+        if (positions[index]?.x === position.x && positions[index]?.y === position.y) return;
         if (ready && !still) {
           gsap.to(tile, { ...position, duration: .42, ease: "power3.out", overwrite: true });
         } else gsap.set(tile, position);
       });
-      container.style.height = Math.max(...heights) - gap + "px";
+      positions = nextPositions;
+      const nextHeight = Math.max(...heights) - gap;
+      if (height !== nextHeight) {
+        height = nextHeight;
+        container.style.height = height + "px";
+      }
       ready = true;
     }
     layout();
     // Measure the actual quotes as well as the images so text can reflow at any zoom.
-    const sizing = new ResizeObserver(layout);
+    const sizing = new ResizeObserver(() => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        layout();
+      });
+    });
     tiles.forEach(tile => sizing.observe(tile));
     const observer = new IntersectionObserver(entries => {
       if (still) return;
       const entering = entries.filter(entry => entry.isIntersecting).map(entry => entry.target);
       if (entering.length) {
-        gsap.fromTo(entering, { opacity: 0, y: 55, filter: "blur(12px)" },
-          { opacity: 1, y: 0, filter: "blur(0px)", duration: .92, ease: "power3.out",
-            stagger: .085, overwrite: "auto", clearProps: "filter,opacity" });
+        gsap.fromTo(entering, { opacity: 0, y: 55 },
+          { opacity: 1, y: 0, duration: .92, ease: "power3.out",
+            stagger: .085, overwrite: "auto", clearProps: "opacity" });
       }
     });
     if (!still) faces.forEach(face => observer.observe(face));
     return () => {
       observer.disconnect();
       sizing.disconnect();
+      cancelAnimationFrame(frame);
       gsap.killTweensOf([...tiles, ...faces]);
       gsap.set(faces, { clearProps: "all" });
     };
@@ -134,32 +157,55 @@ export function AnimatedTestimonials({ photos, still }: { photos: ReviewPhoto[];
     const panel = stage.current!;
     const root = panel.parentElement!;
     const tape = panel.querySelector<HTMLElement>(".review-tape")!;
-    const travel = () => Math.max(0, tape.scrollWidth - panel.clientWidth);
-    const duration = () => Math.round(travel() * .55);
+    const mast = document.querySelector<HTMLElement>(".mast")!;
+    let travel = 0;
+    let duration = 0;
     const measure = () => {
-      const mast = document.querySelector<HTMLElement>(".mast")!;
       const offset = getComputedStyle(mast).position === "sticky" ? mast.offsetHeight : 0;
-      root.style.setProperty("--review-offset", offset + "px");
-      root.style.setProperty("--review-travel", duration() + "px");
+      travel = Math.max(0, tape.scrollWidth - panel.clientWidth);
+      duration = Math.round(travel * .55);
+      if (root.style.getPropertyValue("--review-offset") !== offset + "px") {
+        root.style.setProperty("--review-offset", offset + "px");
+      }
+      if (root.style.getPropertyValue("--review-travel") !== duration + "px") {
+        root.style.setProperty("--review-travel", duration + "px");
+      }
     };
     measure();
     // Only the sentence translates. Native scrolling carries the wall on after its last word.
-    const tween = gsap.to(tape, { x: () => -travel(), ease: "none", scrollTrigger: {
+    const tween = gsap.to(tape, { x: () => -travel, ease: "none", scrollTrigger: {
       trigger: root,
       start: () => "top top+=" + root.style.getPropertyValue("--review-offset"),
-      end: () => "+=" + duration(),
+      end: () => "+=" + duration,
       scrub: .3,
       invalidateOnRefresh: true,
       onRefreshInit: measure
     } });
     let frame = 0;
-    const observer = new ResizeObserver(() => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => ScrollTrigger.refresh());
+    const sizes = new WeakMap<Element, { width: number; height: number }>();
+    const observer = new ResizeObserver(entries => {
+      let changed = false;
+      for (const entry of entries) {
+        const box = entry.borderBoxSize[0];
+        const size = box ? { width: box.inlineSize, height: box.blockSize } : entry.target.getBoundingClientRect();
+        const previous = sizes.get(entry.target);
+        if (!previous || Math.abs(size.width - previous.width) > .5 || Math.abs(size.height - previous.height) > .5) {
+          sizes.set(entry.target, { width: size.width, height: size.height });
+          changed = true;
+        }
+      }
+      if (!changed || frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        ScrollTrigger.refresh();
+      });
     });
     // A font swap or an expanded service above the wall can move both endpoints.
-    for (const el of [tape, document.querySelector("#approach"), document.querySelector("#consultancy")]) {
-      if (el) observer.observe(el);
+    for (const el of [tape, panel, mast, document.querySelector("#approach"), document.querySelector("#consultancy")]) {
+      if (!el) continue;
+      const { width, height } = el.getBoundingClientRect();
+      sizes.set(el, { width, height });
+      observer.observe(el, { box: "border-box" });
     }
     return () => {
       cancelAnimationFrame(frame);

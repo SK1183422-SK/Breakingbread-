@@ -579,6 +579,8 @@ function DepthCamera({
     const dprCap = coarse ? 1.5 : 2;
 
     const pointer = { x: 0, y: 0 };
+    const pointerPosition = { x: 0, y: 0 };
+    let pointerChanged = false;
     const tilt: Spring = { x: 0, y: 0, vx: 0, vy: 0 };
     const lead: Spring = { x: 0, y: 0, vx: 0, vy: 0 };
     let prev: { cu: number; cv: number } | null = null;
@@ -588,11 +590,12 @@ function DepthCamera({
 
     const onPointer = (e: PointerEvent) => {
       if (e.pointerType === "touch") return;
-      const r = stage.getBoundingClientRect();
-      pointer.x = clamp01((e.clientX - r.left) / r.width) * 2 - 1;
-      pointer.y = clamp01((e.clientY - r.top) / r.height) * 2 - 1;
+      pointerPosition.x = e.clientX;
+      pointerPosition.y = e.clientY;
+      pointerChanged = true;
     };
     const onLeave = () => {
+      pointerChanged = false;
       pointer.x = 0;
       pointer.y = 0;
     };
@@ -610,6 +613,12 @@ function DepthCamera({
       const w = sw.get();
       const h = sh.get();
       if (w < 2 || h < 2) return;
+      if (pointerChanged) {
+        const r = stage.getBoundingClientRect();
+        pointer.x = clamp01((pointerPosition.x - r.left) / r.width) * 2 - 1;
+        pointer.y = clamp01((pointerPosition.y - r.top) / r.height) * 2 - 1;
+        pointerChanged = false;
+      }
       if (w !== size.w || h !== size.h) {
         const dpr = Math.min(
           window.devicePixelRatio || 1,
@@ -849,13 +858,14 @@ function KitchenJourney() {
   const track = useRef<HTMLDivElement>(null), stage = useRef<HTMLDivElement>(null);
   const nearby = useInView(track,{margin:"300px 0px",once:true});
   const [index,setIndex] = useState(0);
+  const activeChapter=useRef(0);
   const sw=useMotionValue(1440),sh=useMotionValue(900),live=useMotionValue(0);
   const {scrollYProgress}=useScroll({target:track,offset:["start start","end end"]});
   const progress=useSpring(scrollYProgress,{stiffness:110,damping:28,mass:.55,restDelta:.0002});
   useMotionValueEvent(progress,"change",value=>{
     let next=0;
     CHAPTERS.forEach((chapter,i)=>{if(value>=chapter.at)next=i;});
-    setIndex(next);
+    if(next!==activeChapter.current){activeChapter.current=next;setIndex(next);}
   });
   useEffect(()=>{
     const el=stage.current!;

@@ -119,6 +119,10 @@ html[data-site=coffee] .kitchen-story{--cover:#39271f}
 .cafes::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(112deg,transparent 28%,#fffdf5b0 43%,transparent 54%);background-size:165% 100%;animation:table-light 10s ease-in-out infinite alternate;animation-play-state:paused}
 .cafes[data-onscreen]::before{animation-play-state:running}
 @keyframes table-light{from{background-position:100% 0}to{background-position:0 0}}
+/* Move a cached light layer instead of repainting the full studio café section. */
+[data-site=studio] .cafes{overflow:clip}
+[data-site=studio] .cafes::before{right:auto;width:165%;background-size:100% 100%;animation-name:studio-table-light}
+@keyframes studio-table-light{from{transform:translate3d(-39.393939%,0,0)}to{transform:translate3d(0,0,0)}}
 .kitchen-dock{bottom:calc(16px + env(safe-area-inset-bottom));padding:5px 9px;gap:3px}
 .kitchen-dock::before{backdrop-filter:blur(18px) saturate(1.25);-webkit-backdrop-filter:blur(18px) saturate(1.25)}
 @supports(backdrop-filter:url("#kitchen-glass")){.kitchen-dock::before{backdrop-filter:blur(18px) url("#kitchen-glass") saturate(1.25)}}

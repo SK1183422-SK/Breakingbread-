@@ -18,6 +18,9 @@
   let timer;
   let onscreen = true;
 
+  function updateAccentMotion() {
+    hero.toggleAttribute('data-accents-paused', !onscreen || document.hidden || quiet());
+  }
   function schedule() {
     clearTimeout(timer);
     if (playing && onscreen && !document.hidden && !quiet()) {
@@ -66,14 +69,19 @@
   const applyMotionPreference = () => {
     if (quiet()) setPlaying(false);
     toggle.setAttribute('aria-label', quiet() ? 'Show next food' : playing ? 'Pause food slideshow' : 'Play food slideshow');
+    updateAccentMotion();
   };
   motion.addEventListener('change', applyMotionPreference);
   window.addEventListener('breakingbread:motion', applyMotionPreference);
   applyMotionPreference();
-  document.addEventListener('visibilitychange', schedule);
+  document.addEventListener('visibilitychange', () => {
+    schedule();
+    updateAccentMotion();
+  });
   new IntersectionObserver(([entry]) => {
     onscreen = entry.isIntersecting;
     schedule();
+    updateAccentMotion();
   }).observe(hero);
 
 })();

@@ -18,6 +18,11 @@
 [data-ink=control][data-ink-visible] {
   animation:ink-reflection 4s ease-in-out var(--ink-delay,0s) infinite;
 }
+/* The studio keeps its entrance motion without repainting readable text forever. */
+html[data-site=studio] [data-ink][data-ink-visible] {
+  animation:none;
+  mask-image:none;
+}
 [data-site-motion=gentle] [data-ink=type][data-ink-visible] {
   mask-image:none;
   animation:ink-reflection 4.8s ease-in-out var(--ink-delay,0s) infinite;

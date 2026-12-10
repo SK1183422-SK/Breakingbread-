@@ -78,16 +78,28 @@ function PillNav({ items, brand }: { items: Item[]; brand: HTMLAnchorElement }) 
     const sections = items.filter(item => item.href.startsWith("#")).map(item => ({
       href: item.href, section: document.getElementById(item.href.slice(1))!
     }));
+    let frame = 0;
+    let currentHref = items[0].href;
     const update = () => {
-      const current = sections.filter(({ section }) => section.getBoundingClientRect().top <= innerHeight * .3);
-      setActive(current.at(-1)?.href ?? items[0].href);
+      frame = 0;
+      const threshold = innerHeight * .3;
+      let next = items[0].href;
+      for (const { href, section } of sections) {
+        if (section.getBoundingClientRect().top <= threshold) next = href;
+      }
+      if (next !== currentHref) {
+        currentHref = next;
+        setActive(next);
+      }
     };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
     update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
     return () => {
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
     };
   }, [items]);
 

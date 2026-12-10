@@ -21,7 +21,7 @@ function makeStage(el){
   const rim=new T.DirectionalLight(0xffc982,1.65);rim.position.set(4,2,-2);scene.add(rim);
   const base=new T.Group();scene.add(base);
   const model=cloche();base.add(model);
-  let visible=false,raf=0,last=0,elapsed=0,action="",actionStart=0,width=0,height=0;
+  let visible=false,raf=0,last=0,elapsed=0,action="",actionStart=0,width=0,height=0,prepared=false;
   let x=0,aimX=0,drag=0,dragOrigin=null;
   function dimensions(){
     width=el.clientWidth;height=el.clientHeight;if(width<1||height<1)return;
@@ -37,10 +37,10 @@ function makeStage(el){
     base.rotation.set(.47,-.24+(gentle()?0:x*.23+Math.sin(elapsed*.32)*.065)+drag,0);
     base.position.y=.05;
     model.userData.animate(elapsed,action,gentle()?2:(now-actionStart)/1000);
-    renderer.render(scene,camera);el.dataset.ready="true";
+    renderer.render(scene,camera);if(!el.dataset.ready)el.dataset.ready="true";
     if(!gentle())wake();
   }
-  function wake(){if(!raf&&visible&&!document.hidden)raf=requestAnimationFrame(draw);}
+  function wake(){if(prepared&&!raf&&visible&&!document.hidden)raf=requestAnimationFrame(draw);}
   el.addEventListener("pointermove",e=>{
     if(gentle())return;const r=el.getBoundingClientRect();aimX=((e.clientX-r.left)/r.width-.5)*2;
     if(dragOrigin)drag=Math.max(-1.2,Math.min(1.2,dragOrigin.angle+(e.clientX-dragOrigin.x)/150));
@@ -53,6 +53,8 @@ function makeStage(el){
   canvas.addEventListener("webglcontextlost",e=>{e.preventDefault();visible=false;delete el.dataset.ready;});
   canvas.addEventListener("webglcontextrestored",()=>{visible=true;dimensions();});
   dimensions();
+  // Link the cloche shaders asynchronously before its first visible frame.
+  renderer.compileAsync(scene,camera).then(()=>{prepared=true;wake();},()=>{prepared=true;wake();});
   return {wake,act(type){action=type;actionStart=performance.now();wake();}};
 }
 const stages=[],registry=new Map();
@@ -71,7 +73,13 @@ for(const el of document.querySelectorAll("[data-stage]")){
     near.disconnect();registerStage(el);
   },{rootMargin:"100px"});
   near.observe(el);
-
+  // Prepare the homepage cloche while the page is idle, rather than blocking
+  // the first scroll into Services with WebGL setup and shader compilation.
+  if(document.documentElement.dataset.site==="studio"&&el.dataset.stage==="service"){
+    const prepare=()=>{if(!document.hidden)registerStage(el);};
+    if("requestIdleCallback" in window)requestIdleCallback(prepare,{timeout:2000});
+    else setTimeout(prepare,1200);
+  }
 }
 const wakeStages=()=>stages.forEach(stage=>stage.wake());
 subscribeToMotion(wakeStages);
