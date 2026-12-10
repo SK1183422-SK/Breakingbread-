@@ -163,6 +163,7 @@ function glassDock(dock){
   // Capsule signed-distance field adapted from dashersw/liquid-glass-js (MIT).
   // Encode its rim normals once per resize for the browser's live backdrop.
   const map=document.querySelector("#kitchen-glass feImage");
+  if(!map)return;
   new ResizeObserver(()=>{
     const w=dock.offsetWidth,h=dock.offsetHeight,r=h/2;
     const canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;

@@ -11,6 +11,7 @@ for(const [i,[,file]] of locations.entries()){
   const prefix=i?"../":"";
   const shortcuts=i?[["Menu","#menu",menu],i===1?["Oven","#counter",oven]:["Espresso bar","#counter",cup]]:[["Our cafés","#cafes",cup],["Services","#consultancy",menu]];
   const links=[...locations,...shortcuts].map(([label,url,icon],j)=>`<a href="${url.startsWith('#')?url:prefix+url}"${j===i?' aria-current="page"':''}${j>=3?' class="dock-shortcut"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg><span>${label}</span></a>`).join("");
-  const html=readFileSync(file,"utf8"),next=html.replace(/<!-- dock:start -->[\s\S]*?<!-- dock:end -->/,`<!-- dock:start -->${rim}<nav class="kitchen-dock" aria-label="Breaking Bread locations">${links}</nav><!-- dock:end -->`);
+  const glass=file==="dessert-coffee/index.html"?"":rim;
+  const html=readFileSync(file,"utf8"),next=html.replace(/<!-- dock:start -->[\s\S]*?<!-- dock:end -->/,`<!-- dock:start -->${glass}<nav class="kitchen-dock" aria-label="Breaking Bread locations">${links}</nav><!-- dock:end -->`);
   if(html!==next)writeFileSync(file,next);
 }

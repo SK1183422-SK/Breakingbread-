@@ -3,7 +3,7 @@ import {makeCounterScene} from "./counter-scene.js";
 import {cloche} from "./table-models.js";
 import {initializeMotion,prefersGentleMotion as gentle,subscribeToMotion} from "./motion-preference";
 initializeMotion();
-initializeTextMotion();
+if(document.documentElement.dataset.site!=="coffee")initializeTextMotion();
 const T=window.THREE;
 function makeStage(el){
   const canvas=el.querySelector("canvas"),kind=el.dataset.stage;

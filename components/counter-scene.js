@@ -81,7 +81,7 @@ function outline(points) {
 
 function lightAndDust(ctx,kind,t,boost,gentle) {
   const fire=kind==="oven";
-  const count=fire?24:32;
+  const count=fire?24:Math.ceil(42*boost);
   ctx.save();
   if(fire)ctx.globalCompositeOperation="screen";
   for(let i=0;i<count;i++){
@@ -89,13 +89,13 @@ function lightAndDust(ctx,kind,t,boost,gentle) {
     const seed=Math.sin((i+1)*48.18)*4396.77;
     const random=seed-Math.floor(seed);
     const x=fire ? 78+random*199+34*phase+8*Math.sin(i+t+phase*3)
-      : 665+random*208+6*Math.sin(i+t+phase*3);
+      : 685+random*207+6*Math.sin(i+t+phase*3);
     const y=fire ? 405-270*phase : 178+190*phase*phase+16*Math.sin(i*3);
-    const strength=fire?.76:.20+.78*boost;
+    const strength=fire?.76:boost;
     ctx.globalAlpha=strength*Math.sin(Math.PI*phase)*(gentle?.70:1);
     ctx.fillStyle=fire?(i%3?"#ffb359":"#ffe0a5"):(i%3?"#bc8456":"#e7b47f");
     ctx.beginPath();
-    ctx.ellipse(x,y,fire?1+random:1.0+random,fire?1.6+random*2:1.1+random*.6,fire?.27:0,0,Math.PI*2);
+    ctx.ellipse(x,y,fire?1+random:1.35+random,fire?1.6+random*2:1.2+random*.8,fire?.27:0,0,Math.PI*2);
     ctx.fill();
   }
   ctx.restore();
@@ -172,7 +172,7 @@ export function makeCounterScene(el) {
     const gentle=prefersGentleMotion(),t=elapsed;
     const rotation=(gentle?turnTo:angle())+Math.sin(t*.57)*(gentle?.012:.035);
     const manual=Math.max(0,1-(t-started)/2.6);
-    const pour=Math.max(action==="pour"?manual:0,.45+.40*Math.sin(t*.89));
+    const pour=Math.max(action==="pour"?manual:0,.22+.14*Math.sin(t*.89));
     if(renderer){
       uniforms.clockTime.value=t;uniforms.angle.value=rotation;uniforms.strength.value=gentle?.63:1;uniforms.pour.value=pour;
       renderer.render(scene,camera);
@@ -193,10 +193,11 @@ export function makeCounterScene(el) {
       }
     }
     atmosphere.setTransform(width/1000,0,0,height/667,0,0);atmosphere.clearRect(0,0,1000,667);
-    const cocoa=Math.max(action==="scatter"?manual:0,Math.max(0,Math.sin(t*.75))*.48);
+    const cocoa=action==="scatter"&&!gentle?manual:0;
     lightAndDust(atmosphere,kind,t,cocoa,gentle);
     if(!el.dataset.ready)el.dataset.ready="true";
-    if(!gentle)wake();
+    if(!gentle&&(isOven||manual>0))wake();
+    else last=0;
   }
   function wake(){if(!raf&&ready&&visible&&!document.hidden)raf=requestAnimationFrame(frame);}
   new ResizeObserver(resize).observe(el);
