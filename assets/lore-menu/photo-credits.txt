@@ -1,0 +1,233 @@
+Lore menu imagery
+
+Representative photographs, not official Lore product photography. Coffee cutouts use built-in imagegen background extraction. Source photographs remain unchanged in the local review. Ganache's cropped base was minimally completed. The bear is displayed directly from the user-supplied official menu.
+
+LORE MENU REVIEW — PHOTO CREDITS
+Verified and downloaded: 16 December 2026
+
+These are illustrative photographs for the local design review. They are not
+photographs of Lore's own dishes. The source images were downloaded unchanged;
+any framing in the page is presentation through CSS, not a saved image edit.
+
+latte.jpg
+Subject: Cappuccino with latte art in a blue ceramic cup on a warm yellow table
+Photographer: Jhunelle Francis Sardido (@iamjhunelle)
+Source title: A cup of cappuccino sitting on top of a table
+Source page: https://unsplash.com/photos/a-cup-of-cappuccino-sitting-on-top-of-a-table-LSZmhnn5qEM
+Original image URL: https://images.unsplash.com/photo-1700127272763-b775d79ecd8c
+License: Unsplash License — https://unsplash.com/license
+Source page explicitly labels the photo free to use under the Unsplash License.
+Downloaded JPEG dimensions: 4000 x 6000 pixels
+
+cookies.jpg
+Subject: Golden chocolate-chip cookies stacked on a plate against a dark background
+Photographer: Jonathan Adams
+Source title: Freshly baked chocolate chip cookies stacked on a plate
+Source page: https://unsplash.com/photos/freshly-baked-chocolate-chip-cookies-stacked-on-a-plate-D8-OhOeokjg
+Original image URL: https://images.unsplash.com/photo-1782227149180-2d321c5042ed
+License: Unsplash License — https://unsplash.com/license
+Source page explicitly labels the photo free to use under the Unsplash License.
+Downloaded JPEG dimensions: 4271 x 4271 pixels
+
+cheesecake.jpg
+Subject: Creamy cheesecake slice on a white plate, with a fork
+Photographer: Karolina Grabowska / Kaboompics (www.kaboompics.com)
+Source title: Sliced Dessert on Top of White Ceramic Plate
+Source page: https://www.pexels.com/photo/sliced-dessert-on-top-of-white-ceramic-plate-6602/
+Original image URL: https://images.pexels.com/photos/6602/food-plate-woman-hand.jpg
+License: Pexels License — https://www.pexels.com/license/
+Source page explicitly labels the photo free. The Pexels license permits free
+website use; attribution is appreciated but not required.
+Downloaded JPEG dimensions: 3862 x 2575 pixels
+
+No paid stock licensing, generative image editing, source-page branding, or
+photographer endorsement is implied. These image files are review-only assets.
+
+
+---
+
+LORE PRODUCT SCROLL MOCK — SWEET PHOTO CREDITS
+Verified and downloaded: 16 December 2026
+
+These are illustrative real photographs for the local design review. They are
+not photographs of Lore's actual products. Source photographs were downloaded
+unchanged; framing is presentation through the website, not a saved image edit.
+Do not infer Lore's actual ingredients, recipe, or allergens from these images.
+
+All four source pages label their photographs free to use under the Pexels
+License. Pexels explicitly permits free website/app use and does not require
+attribution, although attribution is appreciated. No endorsement is implied.
+License: https://www.pexels.com/license/
+
+banana-cake.jpg
+Product represented: Banana Caramel Cake
+Source title: Delicious Caramel Pecan Banana Cake Slice
+Photographer: Blanca Isela
+Source page: https://www.pexels.com/photo/delicious-caramel-pecan-banana-cake-slice-36673352/
+Original download: https://images.pexels.com/photos/36673352/pexels-photo-36673352.jpeg?cs=srgb&dl=pexels-byblaan-36673352.jpg&fm=jpg
+Dimensions: 2735 x 2735
+Downloaded bytes: 738985
+Representative note: Banana cake with caramel, pecan garnish and blueberries.
+Those pictured garnishes do not establish the ingredients of Lore's cake.
+Framing note: The cake occupies the lower part of the original; 50% 75% object
+position is suitable for a square/round product frame.
+
+marshmallow-cookie.jpg
+Product represented: Marshmallow Cookies
+Source title: Photograph of Cookies with Marshmallows
+Photographer: Western Sydney Wedding Photo and Video
+Source page: https://www.pexels.com/photo/photograph-of-cookies-with-marshmallows-7021889/
+Original download: https://images.pexels.com/photos/7021889/pexels-photo-7021889.jpeg?cs=srgb&dl=pexels-westernsydneyweddings-7021889.jpg&fm=jpg
+Dimensions: 6720 x 4480
+Downloaded bytes: 1471658
+Representative note: Round biscuits with colourful marshmallow decorations on
+a wooden tray. This is representative styling, not Lore's actual presentation.
+
+red-velvet-cookie.jpg
+Product represented: Red Velvet Cookie
+Source title: Stacks of Red Velvet Cookies in Close-up Photography
+Photographer: Marcia Salido
+Source page: https://www.pexels.com/photo/stacks-of-red-velvet-cookies-in-close-up-photography-14133143/
+Original download: https://images.pexels.com/photos/14133143/pexels-photo-14133143.jpeg?cs=srgb&dl=pexels-marcia-salido-346903577-14133143.jpg&fm=jpg
+Dimensions: 2976 x 1984
+Downloaded bytes: 608534
+Representative note: Red velvet cookies with white chips against a pink surface.
+The visible chips do not establish Lore's specific recipe.
+
+chocolate-cookie.jpg
+Product represented: Double Chocolate Chip Cookie
+Source title: Double chocolate cookie
+Photographer: Razane Adra
+Source page: https://www.pexels.com/photo/double-chocolate-cookie-14136384/
+Original download: https://images.pexels.com/photos/14136384/pexels-photo-14136384.jpeg?cs=srgb&dl=pexels-razaneadra-14136384.jpg&fm=jpg
+Dimensions: 4602 x 3071
+Downloaded bytes: 1299759
+Representative note: Dark chocolate cookies with chocolate chunks, photographed
+close-up on a pale surface. These are not Lore's actual cookies.
+
+
+---
+
+LORE FOOD SCROLL REVIEW — OATS AND BRIOCHE PHOTO CREDITS
+Verified/downloaded: 16 December 2026
+
+These are representative photographs for a local design mockup, not photographs
+of Lore's actual products or evidence of Lore's recipes, fillings, or allergens.
+All files were downloaded unchanged. Browser framing is a CSS presentation.
+
+blueberry-oats.jpg
+Subject: Bowl of oatmeal with fresh blueberries and almond slices.
+Photographer: Iulian Sandu
+Source title: Delicious Blueberry Oatmeal with Almonds
+Source page: https://www.pexels.com/photo/delicious-blueberry-oatmeal-with-almonds-33103093/
+Original image URL: https://images.pexels.com/photos/33103093/pexels-photo-33103093.jpeg?cs=srgb&dl=pexels-iulian-sandu-294198313-33103093.jpg&fm=jpg
+License: Pexels License — https://www.pexels.com/license/
+Source explicitly says free; license permits free website use.
+Dimensions: 3809 x 5714; 1,261,349 bytes.
+Representativeness: Real blueberry oatmeal, shown in a bowl rather than an
+overnight-oats jar. The visible almond topping must not imply Lore uses almonds.
+Suggested CSS focal point: 50% 66% (generous light copy space above the bowl).
+
+mushroom-brioche.jpg
+Subject: Golden brioche buns on a stainless tray with patterned background.
+Photographer: AMANDA LIM
+Source title: A Freshly Baked Breads on a Stainless Tray
+Source page: https://www.pexels.com/photo/a-freshly-baked-breads-on-a-stainless-tray-8508106/
+Original image URL: https://images.pexels.com/photos/8508106/pexels-photo-8508106.jpeg?cs=srgb&dl=pexels-amanda-lim-5074906-8508106.jpg&fm=jpg
+License: Pexels License — https://www.pexels.com/license/
+Source explicitly says free and identifies these as brioche buns.
+Dimensions: 4160 x 6240; 3,890,533 bytes.
+Representativeness: Real plain brioche base, not a mushroom-filled bun. Used only
+to illustrate the bread style until actual Lore product photographs are supplied.
+Suggested CSS focal point: 50% 58%.
+
+paneer-brioche.jpg
+Subject: Close-up of sesame-topped brioche buns on a tray.
+Photographer: Amanda Lim (@mandimelanie)
+Source title: a close up of a tray of buns
+Source page: https://unsplash.com/photos/a-close-up-of-a-tray-of-buns-9tPTZuqMsVY
+Original image URL: https://images.unsplash.com/photo-1632552544552-3ca612a328ac
+License: Unsplash License — https://unsplash.com/license
+Source explicitly says free to use under the Unsplash License; license permits
+free commercial and non-commercial use.
+Dimensions: 4160 x 6240; 5,673,462 bytes.
+Representativeness: Real plain brioche base with sesame seeds, not a paneer-filled
+bun. The photo does not establish Lore's fillings or allergen information.
+Suggested CSS focal point: 50% 56%.
+
+No paid stock, AI-generated images, or brand endorsement is involved.
+
+
+---
+
+COFFEE MOCKUP - REPRESENTATIVE PHOTO CREDITS
+Verified/downloaded: 2026-12-16
+
+These are real stock photographs for the local review mockup. They are not
+photographs of official Lore products. The menu supplied names and prices, not
+recipes or product photography. Appearance, garnish, layers and serving vessels
+are representative. They must not be treated as ingredient, allergen, recipe or
+portion claims. No photographer endorsement of Lore is implied.
+
+All five JPEGs were downloaded from Pexels unchanged. No AI-generated pictures,
+background removal, retouching, bitmap crops or color changes were applied.
+CSS framing/masking may be used by the mockup independently of these originals.
+
+COMMON LICENSE
+Pexels License: https://www.pexels.com/license/
+Each linked source page identifies its photograph as License: Free. Pexels
+allows free use on websites/apps; attribution is appreciated but not required.
+The license and source-page information were checked before downloading.
+
+1. cold-brew.jpg
+   Photographer: Nguyen Tien Thinh (source display: Nguyễn Tiến Thịnh)
+   Source title: Cold Brew Coffee with Ice Served in a Glass
+   Source: https://www.pexels.com/photo/cold-brew-coffee-with-ice-served-in-a-glass-34046801/
+   Original: https://images.pexels.com/photos/34046801/pexels-photo-34046801.jpeg
+   Stored dimensions: 4029 x 6045 pixels
+   Intended mock product: Cold Brew
+   Limitations: Representative cold brew with ice; not Lore's own product.
+
+2. blue-pea-latte.jpg
+   Photographer: Busenur Demirkan
+   Source title: Iced Layered Butterfly Pea Flower Milk Tea
+   Source: https://www.pexels.com/photo/iced-layered-butterfly-pea-flower-milk-tea-33991076/
+   Original: https://images.pexels.com/photos/33991076/pexels-photo-33991076.jpeg
+   Stored dimensions: 4672 x 7008 pixels
+   Intended mock product: Blue Pea Latte
+   Limitations: Source identifies a layered butterfly-pea milk tea. It is a
+   representative blue-pea milk drink, not a verified image/recipe of Lore's
+   Blue Pea Latte. The source does not identify it as matcha.
+
+3. ganache-latte.jpg
+   Photographer: Dogu Tuncer (source display: Doğu Tuncer)
+   Source title: Delicious Coffee with Cream and Chocolate
+   Source: https://www.pexels.com/photo/delicious-coffee-with-cream-and-chocolate-15149174/
+   Original: https://images.pexels.com/photos/15149174/pexels-photo-15149174.jpeg
+   Stored dimensions: 5184 x 3456 pixels (JPEG orientation metadata preserved)
+   Intended mock product: Ganache Latte
+   Limitations: Source describes a mocha latte with foam/chocolate drizzle.
+   It represents a chocolate coffee drink, not Lore's actual ganache recipe.
+
+4. blue-fizz.jpg
+   Photographer: Kindel Media
+   Source title: Blue Liquid Drink in Clear Glass Mug
+   Source: https://www.pexels.com/photo/blue-liquid-drink-in-clear-glass-mug-8215135/
+   Original: https://images.pexels.com/photos/8215135/pexels-photo-8215135.jpeg
+   Stored dimensions: 3573 x 4764 pixels
+   Intended mock product: Blue Fizz
+   Limitations: Source describes blue lemonade in a mason jar. A representative
+   blue refreshment; Lore's ingredients and carbonation are not established.
+
+5. iced-latte.jpg
+   Photographer: Ngan Duong (source display: Ngân Dương)
+   Source title: Glass of Coffee on a Wooden Table
+   Source: https://www.pexels.com/photo/glass-of-coffee-on-a-wooden-table-23695268/
+   Original: https://images.pexels.com/photos/23695268/pexels-photo-23695268.jpeg
+   Stored dimensions: 4120 x 6180 pixels
+   Intended mock product: Iced Latte
+   Limitations: Representative iced latte photographed in Da Lat, Vietnam;
+   not Lore's own product photography.
+
+Cappuccino uses the mockup's existing ../latte.jpg asset and is not one of these
+new downloads. Its existing provenance should be preserved separately.
