@@ -206,7 +206,15 @@ function glassDock(dock){
   }).observe(dock);
 }
 const dock=document.querySelector(".kitchen-dock");
-if(dock)glassDock(dock);
+if(dock){
+  glassDock(dock);
+  const offerings=document.querySelector("#consultancy .services-offerings");
+  if(offerings){
+    new IntersectionObserver(([entry])=>{
+      dock.toggleAttribute("data-services-in-view",entry.isIntersecting);
+    }).observe(offerings);
+  }
+}
 
 const cafeBanner=document.querySelector(".cafes");
 if(cafeBanner)new IntersectionObserver(([entry])=>cafeBanner.toggleAttribute("data-onscreen",entry.isIntersecting)).observe(cafeBanner);
