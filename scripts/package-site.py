@@ -23,13 +23,15 @@ def standalone(page):
 
     def inline_asset(match):
         item = page.parent / match[1]
-        mime = {".woff2": "font/woff2", ".webp": "image/webp", ".mp4": "video/mp4"}[item.suffix]
+        mime = {".woff2": "font/woff2", ".webp": "image/webp", ".mp4": "video/mp4", ".svg": "image/svg+xml"}[item.suffix]
         return "data:" + mime + ";base64," + base64.b64encode(item.read_bytes()).decode()
 
     html = page.read_text(encoding="utf8")
+    # Extracted pages open through file://, where folders have no default index.
+    html = re.sub(r'href="((?:\.\./)?(?:lore|ember)/)"', r'href="\1index.html"', html)
     html = re.sub(r'<link rel="stylesheet" href="([^"]+)">', inline_style, html)
     html = re.sub(r"(?<=url\(')((?:\.\./)?assets/[^']+\.woff2)(?='\))", inline_asset, html)
-    html = re.sub(r'(?<==")((?:\.\./)?assets/[^"]+\.(?:webp|mp4))(?=")', inline_asset, html)
+    html = re.sub(r'(?<==")((?:\.\./)?assets/[^"]+\.(?:webp|mp4|svg))(?=")', inline_asset, html)
     return re.sub(r'<script src="([^"]+)" defer></script>', inline_script, html)
 
 
@@ -38,7 +40,7 @@ if __name__ == "__main__":
     target.parent.mkdir(exist_ok=True)
     temp = target.with_suffix(".zip.tmp")
     with ZipFile(temp, "w", ZIP_DEFLATED, compresslevel=7) as package:
-        for path in ("index.html", "dessert-coffee/index.html", "pizza-pasta/index.html"):
+        for path in ("index.html", "lore/index.html", "ember/index.html"):
             package.writestr(path, standalone(ROOT / path))
         for license_file in sorted((ROOT / "assets").glob("*LICENSE.txt")):
             package.write(license_file, "licences/" + license_file.name)

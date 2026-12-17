@@ -1,0 +1,21 @@
+@font-face {
+  font-family: "Lore Fraunces";
+  src: url('fraunces-lore.woff2') format('woff2');
+  font-weight: 720;
+  font-display: swap;
+}
+
+.mast .brand .lore-name {
+  font-family: "Lore Fraunces", Georgia, serif;
+  font-weight: 720;
+}
+
+.mast .brand svg.lore-mark {
+  padding: 0;
+  background: transparent;
+}
+
+.lore-menu .lore-stamp img { display: block; width: 100%; height: 100%; }
+.lore-menu .lore-product-brand img { width: 48px; height: 46px; object-fit: contain; }
+.lore-menu #lore-coffee-products .lore-product-brand img { width: 37px; height: 37px; }
+.lore-menu img.lore-end-bear { height: auto; aspect-ratio: 126 / 62; object-fit: contain; }

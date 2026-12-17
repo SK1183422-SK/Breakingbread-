@@ -4,7 +4,9 @@
 
 A hospitality consultancy and two cafés share one website. Guests can explore an interactive bread table, watch dishes being made, filter menus and download a project brief. The cafés take orders at the counter. The planner creates a text file on the visitor’s device.
 
-| [Studio](index.html) | [Ember](pizza-pasta/index.html) | [Lore](dessert-coffee/index.html) |
+Visit the live [Breaking Bread studio](https://breaking-bread.aditya-a0c.workers.dev/), [Lore coffee and dessert bar](https://breaking-bread.aditya-a0c.workers.dev/lore/), or [Ember pizza and pasta café](https://breaking-bread.aditya-a0c.workers.dev/ember/). Cloudflare uses the permanent redirects in [_redirects](_redirects) for bookmarks to the former café addresses.
+
+| [Studio](index.html) | [Ember](ember/index.html) | [Lore](lore/index.html) |
 | --- | --- | --- |
 | ![Sourdough on the Studio worktable](docs/previews/studio.jpg) | ![Fettuccine against terracotta](docs/previews/pizza-pasta.jpg) | ![Espresso pouring into a glass](docs/previews/dessert-coffee.jpg) |
 | Consultancy, services and sample testimonials | Pasta film, pizza layers and oven | Espresso film, tiramisu layers and coffee counter |
@@ -22,7 +24,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open [Studio](http://127.0.0.1:8000/), [Ember](http://127.0.0.1:8000/pizza-pasta/) or [Lore](http://127.0.0.1:8000/dessert-coffee/). All site assets are local. The frontend runs without a Cloudflare account or API credentials.
+Open [Studio](http://127.0.0.1:8000/), [Ember](http://127.0.0.1:8000/ember/) or [Lore](http://127.0.0.1:8000/lore/). All site assets are local. The frontend runs without a Cloudflare account or API credentials.
 
 `pnpm dev` builds once and starts a local server. Refresh after editing HTML or a handwritten stylesheet. For changes in `components/`, `styles/` or the Dock generator, run `pnpm build` in a second terminal and refresh. Press **Ctrl+C** to stop the server.
 
@@ -31,7 +33,7 @@ Open [Studio](http://127.0.0.1:8000/), [Ember](http://127.0.0.1:8000/pizza-pasta
 | Task | Source |
 | --- | --- |
 | Change the Studio copy, services or planner fields | [index.html](index.html) and [planner behavior](components/table-scenes.js) |
-| Add a dish, update a description or change a category | [Italian menu](pizza-pasta/index.html) or [coffee menu](dessert-coffee/index.html), inside `id="menu"` |
+| Add a dish, update a description or change a category | [Italian menu](ember/index.html) or [coffee menu](lore/index.html), inside `id="menu"` |
 | Edit quotes or the illustrated scrolling sentence | [animated-testimonials.tsx](components/ui/animated-testimonials.tsx) and [effects.css](styles/effects.css) |
 | Change navigation | [Top pills](components/pill-nav.tsx), [Dock markup](scripts/render-dock.mjs) and [Dock interactions](components/kitchen-controls.js) |
 | Adjust the loaf, lighting or camera | [Loaf geometry](components/studio-loaf.js) and [scene renderer](components/kitchen-story.jsx) |

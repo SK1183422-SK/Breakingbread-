@@ -24,7 +24,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
       - name: Check generated Dock markup
-        run: git diff --exit-code -- index.html pizza-pasta/index.html dessert-coffee/index.html
+        run: git diff --exit-code -- index.html ember/index.html lore/index.html
       - name: Build and extract the offline site
         run: |
           python3 scripts/package-site.py

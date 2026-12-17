@@ -24,7 +24,7 @@ The team uses forks and pull requests. Your fork is your editable copy. The owne
    pnpm build
    git status --short
    git diff
-   git add pizza-pasta/index.html
+   git add ember/index.html
    git diff --cached --check
    git commit -m "Update the Italian café menu"
    git push -u origin content/italian-menu
