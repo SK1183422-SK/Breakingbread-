@@ -4,7 +4,7 @@
 
 A hospitality consultancy and two cafés share one website. Guests can explore an interactive bread table, watch dishes being made, filter menus and download a project brief. The cafés take orders at the counter. The planner creates a text file on the visitor’s device.
 
-| [Studio](index.html) | [Pizza & Pasta](pizza-pasta/index.html) | [Dessert & Coffee](dessert-coffee/index.html) |
+| [Studio](index.html) | [Ember](pizza-pasta/index.html) | [Lore](dessert-coffee/index.html) |
 | --- | --- | --- |
 | ![Sourdough on the Studio worktable](docs/previews/studio.jpg) | ![Fettuccine against terracotta](docs/previews/pizza-pasta.jpg) | ![Espresso pouring into a glass](docs/previews/dessert-coffee.jpg) |
 | Consultancy, services and sample testimonials | Pasta film, pizza layers and oven | Espresso film, tiramisu layers and coffee counter |
@@ -22,7 +22,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open [Studio](http://127.0.0.1:8000/), [Pizza & Pasta](http://127.0.0.1:8000/pizza-pasta/) or [Dessert & Coffee](http://127.0.0.1:8000/dessert-coffee/). All site assets are local. The frontend runs without a Cloudflare account or API credentials.
+Open [Studio](http://127.0.0.1:8000/), [Ember](http://127.0.0.1:8000/pizza-pasta/) or [Lore](http://127.0.0.1:8000/dessert-coffee/). All site assets are local. The frontend runs without a Cloudflare account or API credentials.
 
 `pnpm dev` builds once and starts a local server. Refresh after editing HTML or a handwritten stylesheet. For changes in `components/`, `styles/` or the Dock generator, run `pnpm build` in a second terminal and refresh. Press **Ctrl+C** to stop the server.
 
